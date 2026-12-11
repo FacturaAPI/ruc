@@ -1,0 +1,44 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # trusted publishing (OIDC) y proveniencia en npm
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Verificar que el tag coincide con package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "El tag $GITHUB_REF_NAME no coincide con la versión v$VERSION de package.json"
+            exit 1
+          fi
+
+      - run: pnpm typecheck
+      - run: pnpm test # incluye el build
+
+      # Trusted publishing requiere npm >= 11.5.1.
+      - run: npm install -g npm@latest
+      # --ignore-scripts: build y tests ya corrieron arriba; evita repetirlos en prepublishOnly.
+      # npm intenta primero trusted publishing (OIDC) y, si el paquete aún no lo tiene
+      # configurado, usa NPM_TOKEN. Tras configurar el trusted publisher, borra el secreto
+      # NPM_TOKEN y este bloque env.
+      - run: npm publish --ignore-scripts --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

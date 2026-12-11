@@ -30,6 +30,7 @@
     "src"
   ],
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "exports": {
     "./zod": {
       "types": "./dist/zod.d.ts",
