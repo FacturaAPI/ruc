@@ -16,12 +16,13 @@
   ],
   "license": "MIT",
   "author": "D4ario0",
-  "homepage": "https://github.com/D4ario0/kit/tree/main/pkgs/ruc#readme",
+  "homepage": "https://github.com/FacturaAPI/ruc#readme",
   "bugs": {
-    "url": "https://github.com/D4ario0/kit/issues"
+    "url": "https://github.com/FacturaAPI/ruc/issues"
   },
   "repository": {
-    "type": "git"
+    "type": "git",
+    "url": "git+https://github.com/FacturaAPI/ruc.git"
   },
   "files": [
     "src"
