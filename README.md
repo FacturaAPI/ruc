@@ -130,7 +130,7 @@ Checks disponibles: `isCedula`, `isRucPersona`, `isRucOrgPrivada`, `isRucOrgPubl
 ## Pruebas
 
 ```sh
-node --test test/
+pnpm test
 ```
 
 Los casos compartidos están en `test/casos.mjs` y hay un archivo de test por librería.

@@ -51,7 +51,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm build && node --test test/",
+    "test": "pnpm build && node --test \"test/*.test.mjs\"",
     "prepublishOnly": "pnpm test"
   },
   "devDependencies": {
