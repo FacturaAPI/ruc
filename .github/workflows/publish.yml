@@ -4,13 +4,14 @@ on:
   push:
     tags: ["v*"]
 
-permissions:
-  contents: read
-  id-token: write # trusted publishing (OIDC) y proveniencia en npm
+permissions: {}
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # trusted publishing (OIDC) y proveniencia en npm
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -38,3 +39,25 @@ jobs:
       # Trusted publishing (OIDC): sin token. La proveniencia se adjunta automáticamente.
       # --ignore-scripts: build y tests ya corrieron arriba; evita repetirlos en prepublishOnly.
       - run: npm publish --ignore-scripts
+
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # crear el GitHub Release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial y tags completos para armar las notas
+
+      - name: Generar notas desde los commits
+        run: .github/release-notes.sh "$GITHUB_REF_NAME" > notes.md
+
+      - name: Crear GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FLAGS=""
+          case "$GITHUB_REF_NAME" in *-*) FLAGS="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md $FLAGS
