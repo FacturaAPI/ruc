@@ -3,40 +3,59 @@
   "version": "1.0.0",
   "description": "Esquemas de validación de la cédula y el RUC ecuatorianos para Zod, Valibot y Effect.",
   "keywords": [
-    "ecuador",
-    "ruc",
     "cedula",
-    "sri",
-    "validacion",
-    "zod",
-    "valibot",
+    "ecuador",
     "effect",
+    "factura",
+    "facturacion-electronica",
+    "ruc",
     "schema",
-    "factura"
+    "sri",
+    "valibot",
+    "validacion",
+    "zod"
   ],
-  "license": "MIT",
-  "author": "D4ario0",
   "homepage": "https://github.com/FacturaAPI/ruc#readme",
   "bugs": {
     "url": "https://github.com/FacturaAPI/ruc/issues"
   },
+  "license": "MIT",
+  "author": "D4ario0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FacturaAPI/ruc.git"
   },
   "files": [
+    "dist",
     "src"
   ],
   "type": "module",
   "exports": {
-    "./zod": "./src/zod.ts",
-    "./valibot": "./src/valibot.ts",
-    "./effect": "./src/effect.ts"
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "default": "./dist/zod.js"
+    },
+    "./valibot": {
+      "types": "./dist/valibot.d.ts",
+      "default": "./dist/valibot.js"
+    },
+    "./effect": {
+      "types": "./dist/effect.d.ts",
+      "default": "./dist/effect.js"
+    }
   },
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test test/",
+    "prepublishOnly": "pnpm test"
+  },
   "devDependencies": {
+    "effect": "^4.2.1",
+    "typescript": "^7.0.2",
     "valibot": "^1.5.0",
     "zod": "^4.5.0"
   },
