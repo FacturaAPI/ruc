@@ -1,0 +1,58 @@
+{
+  "name": "@factura-api/ruc",
+  "version": "1.0.0",
+  "description": "Esquemas de validación de la cédula y el RUC ecuatorianos para Zod, Valibot y Effect.",
+  "keywords": [
+    "ecuador",
+    "ruc",
+    "cedula",
+    "sri",
+    "validacion",
+    "zod",
+    "valibot",
+    "effect",
+    "schema",
+    "factura"
+  ],
+  "license": "MIT",
+  "author": "D4ario0",
+  "homepage": "https://github.com/D4ario0/kit/tree/main/pkgs/ruc#readme",
+  "bugs": {
+    "url": "https://github.com/D4ario0/kit/issues"
+  },
+  "repository": {
+    "type": "git"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    "./zod": "./src/zod.ts",
+    "./valibot": "./src/valibot.ts",
+    "./effect": "./src/effect.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "valibot": "^1.5.0",
+    "zod": "^4.5.0"
+  },
+  "peerDependencies": {
+    "effect": "^4.0.0",
+    "valibot": "^1.5.0",
+    "zod": "^4.5.0"
+  },
+  "peerDependenciesMeta": {
+    "effect": {
+      "optional": true
+    },
+    "valibot": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}
