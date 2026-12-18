@@ -5,6 +5,8 @@ export const REGEX_DIGITOS = /^\d+$/u;
 export const LONGITUD_CEDULA = 10;
 export const LONGITUD_RUC = 13;
 export const CODIGO_ESTABLECIMIENTO_PRINCIPAL = "001";
+/** Identificación que el SRI asigna al consumidor final en los comprobantes electrónicos. */
+export const CONSUMIDOR_FINAL = "9999999999999";
 
 /** Pesos alternados sobre los primeros nueve dígitos para el módulo 10. */
 const COEFICIENTES_PERSONA_NATURAL = [2, 1, 2, 1, 2, 1, 2, 1, 2] as const;

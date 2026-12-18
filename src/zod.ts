@@ -2,6 +2,7 @@
 import * as z from "zod";
 import {
   CODIGO_ESTABLECIMIENTO_PRINCIPAL,
+  CONSUMIDOR_FINAL,
   LONGITUD_CEDULA,
   LONGITUD_RUC,
   REGEX_DIGITOS,
@@ -93,3 +94,11 @@ export const rcuPersonaJuridica = () => z.xor([rucOrgPrivada(), rucOrgPublica()]
  * de {@link rucOrgPrivada | organización privada} o de {@link rucOrgPublica | entidad pública}.
  */
 export const ruc = () => z.xor([rucPersona(), rucOrgPrivada(), rucOrgPublica()]);
+
+/**
+ * Crea un esquema Zod para la identificación del consumidor final (`9999999999999`).
+ *
+ * Recorta espacios antes de comparar y devuelve el tipo literal.
+ */
+export const consumidorFinal = () =>
+  z.string().trim().pipe(z.literal(CONSUMIDOR_FINAL, "Consumidor final inválido"));

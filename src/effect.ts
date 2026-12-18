@@ -7,9 +7,10 @@
  * - un esquema con marca (`Cedula`, `RucPersona`, …) que recorta espacios, valida y devuelve un
  *   tipo nominal, junto con su tipo homónimo: `type Cedula = typeof Cedula.Type`.
  */
-import { Schema } from "effect";
+import { Schema, SchemaTransformation } from "effect";
 import {
   CODIGO_ESTABLECIMIENTO_PRINCIPAL,
+  CONSUMIDOR_FINAL,
   LONGITUD_CEDULA,
   LONGITUD_RUC,
   REGEX_DIGITOS,
@@ -148,3 +149,12 @@ export const Ruc = Schema.Union([RucPersona, RucOrgPrivada, RucOrgPublica], {
   mode: "oneOf",
 }).annotate({ identifier: "Ruc" });
 export type Ruc = typeof Ruc.Type;
+
+/**
+ * Identificación del consumidor final (`9999999999999`). Recorta espacios antes de comparar y
+ * decodifica al tipo literal.
+ */
+export const ConsumidorFinal = Schema.Trim.pipe(
+  Schema.decodeTo(Schema.Literal(CONSUMIDOR_FINAL), SchemaTransformation.passthroughSupertype()),
+).annotate({ identifier: "ConsumidorFinal", title: "Consumidor final" });
+export type ConsumidorFinal = typeof ConsumidorFinal.Type;

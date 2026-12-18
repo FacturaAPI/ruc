@@ -96,6 +96,16 @@ dígito los separa, un mismo valor nunca puede cumplir dos a la vez.
 | `rcuPersonaJuridica()` | RUC de organización privada o pública   |
 | `ruc()`              | RUC de persona natural, privada o pública |
 
+## Consumidor final
+
+`consumidorFinal()` acepta únicamente `9999999999999`, la identificación genérica que el
+SRI permite para el comprador no identificado. Recorta espacios antes de comparar y su
+tipo de salida es el literal `"9999999999999"`.
+
+No pasa las reglas del RUC (el código de provincia `99` no existe), así que `ruc()` y las
+demás uniones lo rechazan. Para aceptarlo hay que combinarlo explícitamente con los
+esquemas que correspondan.
+
 ## Fuera de alcance
 
 - No se consulta al SRI: un RUC válido según estas reglas puede no estar registrado.

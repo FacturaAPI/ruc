@@ -1,6 +1,7 @@
 import * as v from "valibot";
 import {
   CODIGO_ESTABLECIMIENTO_PRINCIPAL,
+  CONSUMIDOR_FINAL,
   LONGITUD_CEDULA,
   LONGITUD_RUC,
   esCodigoProvinciaValido,
@@ -68,3 +69,11 @@ export const rcuPersonaJuridica = () => v.union([rucOrgPrivada(), rucOrgPublica(
 
 /** Acepta un RUC de persona natural, organización privada o entidad pública. */
 export const ruc = () => v.union([rucPersona(), rucOrgPrivada(), rucOrgPublica()]);
+
+/**
+ * Crea un esquema de Valibot para la identificación del consumidor final (`9999999999999`).
+ *
+ * Recorta espacios antes de comparar y devuelve el tipo literal.
+ */
+export const consumidorFinal = () =>
+  v.pipe(v.string(), v.trim(), v.literal(CONSUMIDOR_FINAL, "Consumidor final inválido"));

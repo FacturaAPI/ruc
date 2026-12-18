@@ -31,9 +31,25 @@ Instala además la librería que vayas a usar; las tres son dependencias peer op
 | `idPersonaNatural()` | `IdPersonaNatural`   | Cédula o RUC de persona natural                         |
 | `rcuPersonaJuridica()` | `RucPersonaJuridica` | RUC de organización privada o pública                 |
 | `ruc()`              | `Ruc`                | Cualquier RUC (persona, privada o pública)              |
+| `consumidorFinal()`  | `ConsumidorFinal`    | Consumidor final: exactamente `9999999999999`           |
 
 En Zod y Valibot los esquemas son funciones que devuelven el esquema; en Effect son
-esquemas con marca (`Cedula`, …) que además exportan su tipo homónimo.
+esquemas con marca (`Cedula`, …) que además exportan su tipo homónimo; `ConsumidorFinal` es un
+literal sin marca.
+
+El consumidor final es la identificación genérica que el SRI acepta en facturas a
+compradores no identificados. No es un RUC válido (`ruc()` lo rechaza), así que se
+combina explícitamente donde corresponda. Su tipo de salida es el literal
+`"9999999999999"`:
+
+```ts
+// Zod
+const comprador = z.union([idPersonaNatural(), rcuPersonaJuridica(), consumidorFinal()]);
+// Valibot
+const comprador = v.union([idPersonaNatural(), rcuPersonaJuridica(), consumidorFinal()]);
+// Effect
+const Comprador = Schema.Union([IdPersonaNatural, RucPersonaJuridica, ConsumidorFinal]);
+```
 
 ## Uso
 

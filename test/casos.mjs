@@ -6,6 +6,7 @@ const rucPersona = `${cedula}001`;
 const rucPrivado = "0190000000001";
 const rucPublico = "0160000000001";
 const rucPublicoVerificadorNoCero = "2461234547001";
+const consumidorFinal = "9999999999999";
 
 export const casos = {
   cedula: {
@@ -78,7 +79,18 @@ export const casos = {
   },
   ruc: {
     validos: [rucPersona, rucPrivado, rucPublico, rucPublicoVerificadorNoCero],
-    invalidos: [cedula, `${cedula}002`, "0170000000001", "2461234574001", "2590000000001"],
+    invalidos: [
+      cedula,
+      `${cedula}002`,
+      "0170000000001",
+      "2461234574001",
+      "2590000000001",
+      consumidorFinal,
+    ],
+  },
+  consumidorFinal: {
+    validos: [consumidorFinal],
+    invalidos: ["999999999999", "99999999999999", "9999999999998", "9999999999", cedula, rucPersona],
   },
 };
 
